@@ -1,0 +1,123 @@
+ Internet is a global network of computers connected.
+ WWW is a way of accessing information over the medium of the internet.
+ Web in a very fundamental way works as:
+    Client Sends a request to the server and Server sends a response based on the request
+    URL stands for Uniform Resource Locator.
+    URL is a mapping from website name(Domain name ) to IP address.(half knowledge)
+    URL entered->Extract Domain Name->DNS lookup for IP address->Get IP address->Connect to the server->Request Resource
+    https -> protocol ...Set of Rules that are laid out for client server communication
+    http->used for web communication
+
+
+Client : A device or application that requests services or resources from  a server.
+A Client is typically a web browser that user interact with to access web pages.
+A Client can also be other types of software like an email client or mobile app.
+Characteristics of A Client:
+    UI: User Interface
+    Request services or resources
+    Receive Data 
+What Is A Sever : A device or application that provides services or resources to clients
+A server is designer to handle requests from multiple clients.
+A Server host websites and respont to requests.
+Characteristics of a server:
+    Always On.
+    Handles Multiple requests
+    Sends Data
+For example : Web browser
+
+API: APPLICATION Programming Interface
+Analogy: Customer-> application....Kitchen->Another System Service....Menu->Api specifications.....Waiter: API 
+Food: response
+Api can be Private Partner Public
+Need of Api:
+    Reduces Manual Effort
+    Automates Everything
+APIs allow:
+    payment integration
+    login using Google
+    maps integration
+    database access
+    AI services
+    cloud services
+    communication between microservices
+
+Types Of Api Requests:
+    Get Request: Retrieve or Get Resources from server
+                 Used to Read data only not modify
+                 200 404 ok like codes
+    Post Request:Create Resource from server
+                 201 created,404 not found,bad request status code
+    Put Request:Update ALready Existing resources on Server.
+                    200 ok,404 not found,bad request 400
+    Delete Request:Used To delete Resources from Server
+                   200 okay if request is successful...404 bad request
+
+REST API:representatinal state transfer application programming interface
+         popular architectural style for designing network  protocol.
+         this uses http request...data is sent / received in the form of json or xml.
+         REST IS stateless: every request must contain all necessary information.
+         this property of every api call to be independent increases scalability , reliability etc   
+         Web Services built following the Rest architectural style are known as Restful web services.  
+         properties:
+            Client-Server architecture
+            stateless
+            Can be Cached
+            Opaque in terms of Layers
+            Uniform Interface
+        Common Methods:
+            GET POST PUT DELETE 
+        Benefits:
+            simplicity,scalability,flexibility,Visibility.
+Http vs https:
+    HTTP: hyper text transfer protocol
+    HTTPS: hyper text transfer protocol secure 
+    Https is eseentially http with security...although both 
+     are protocols but information sent using https is more secure and intergrity of the information is well maintained in https.
+    Both are designed for transferring hypertext across the World Wide Web.
+    Both Operate on Client Server Model. 
+    Both uses similar methods to perform actions on the web server as well as the status code.
+    Both are Stateless protocols,meaning they do not remember anything about the previous web session. 
+
+Status Codes:
+    communication between systems using api requires an acknowledgement.
+    in case of apis they are status code.
+    it indicates the result of a request.
+    what happens to that request.
+    a request receives a response with a status code.
+
+
+    Classification:
+        1xx (informational):
+        2xx (successful):
+        3xx (redirection):
+        4xx (Client Error):
+        5xx (Server Error):
+    Commonly Used Status Codes:
+        ->200 OK 
+        ->201 created
+        ->204 No Content
+        ->301 Moved Permanently
+        ->400 Bad Request
+        ->401 Unauthorised
+        ->403 Forbidden
+        ->404 Not found
+        ->500 Internal Server Error
+Resource: 
+    Any piece of information that can be name or identified on the web.
+    Can represent any type of object , data or service that can be accessed by the clients
+    It is not just limited to documents or files.It can be anything from a text file , an image , a collection of other resources , a non virtual object like a person, and even abstract concepts like services
+    In social media application , resource could include a user profile , a photo , a list of friends, or even a specific post or comment.
+URI (UNIFORM RESOURCE IDENTIFIER):
+    it is a string of characters used to identify a resoure on the internet either by location, name or both.
+    It provides a mechanism for accessing the representation of a resource over the network,typically through specific protocols such as HTTP or HTTPS
+    URIs are a broad category that includes both URLs(Uniform Service Locator) and URNs (Uniform Resource Names)
+Sub-Resource: 
+    It is heirarchically under another resource.
+    It is part of a larger resource that can be assessed by extending the URI of the Parent Resource.
+    They are often used in RestFul Apis to maintain a logical heirarchy of the data and to facilitate easy access to related resouces.
+    for ex :users vs  users/Aryan23149
+    if each users can have blog posts then  a post would be a sub-resource of that user,identified by something like /users/{user id}/ posts/ {post id}
+Importance in Web Development:
+    Organization
+    Accessibility
+    Scalability

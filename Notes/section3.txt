@@ -1,0 +1,40 @@
+Why do we need Web Framework?
+-> Websites have a lot in common : Securtiy, Databases, URLs, Authentication .. more
+-> Shoud we do it everytime from scratch? 
+    What if we could have prefabricated components.
+    Could we assembe faster->Yes
+    Could we reduce errors -> Yes
+    Would that make you fast?-> Yes
+    This is what a web Framework do.
+->Web Framework is nothing but collection of tools and modules that is needed to do standard tasks across every web application
+->Popular Web Frameworks : Spring Boot , Django , Flask , Express, Ruby on Rails .
+
+History Of Spring:
+    Initially Developed by Rod Johnson in 2002
+    First version released in 2004
+    Since then , major developments and versions released
+    Spring simplifies enterprise application development.
+    Key Principles:
+        Simplicity,Modularity,Testability
+    Key Components of Spring:
+        Core Spring Framework
+        Spring Boot
+        Spring Data
+        Spring Securtiy
+        Spring Cloud
+    Use Cases:
+        Enterprise applications
+        Microservices Architecture
+        Web applications
+Tight Coupling and Loose Coupling:
+    it refers to how closely connected different components or systems are.
+    Tight Coupling: It describes a scenario where sofware components are HIGHLY DEPENDENT on each other.
+    Loose Coupling: It describes a scenario where software components are LESS DEPENDENT on each other.
+
+
+
+
+
+
+
+
