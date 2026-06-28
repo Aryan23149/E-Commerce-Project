@@ -18,7 +18,7 @@ Characteristics of A Client:
     Receive Data 
 What Is A Sever : A device or application that provides services or resources to clients
 A server is designer to handle requests from multiple clients.
-A Server host websites and respont to requests.
+A Server host websites and respond to requests.
 Characteristics of a server:
     Always On.
     Handles Multiple requests
@@ -121,3 +121,4 @@ Importance in Web Development:
     Organization
     Accessibility
     Scalability
+

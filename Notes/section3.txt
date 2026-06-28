@@ -30,11 +30,241 @@ Tight Coupling and Loose Coupling:
     it refers to how closely connected different components or systems are.
     Tight Coupling: It describes a scenario where sofware components are HIGHLY DEPENDENT on each other.
     Loose Coupling: It describes a scenario where software components are LESS DEPENDENT on each other.
+    Importance in Software Design:
+        Flexibility and Maintainability
+        Scalability
+        Testing: Easy to test individual components
+    Achieve Loose Coupling:
+         Using Interfaces and Abstraction
+         Dependecy Injection
+         Event Driven Architecture
+
+Try to understand the relationship between classes in code->section 3->Spring Example
+    There TightCoupling is the main class creating an instance of UserManager Class which Created an Instance of UserDatabase class when its method getUserDetails is called.
+    If we were to change our database then manager class wont function and has to be modified or made a new one...this is what tight coupling does to a software.
+    In the LoseCoupling folder we have : same code written but in main class the type of database we use has to be specified in the creation itself.Then manager class is  made according to that and then we get details using this manager class.
+    Adding new Database did not cause any harm to any other class...wheter it is the creation of web services database or new database.....Causing integeration and extension easily.
+
+Loose Coupling :Loose Coupling is a design principle that aims to reduce the
+dependencies between components within a system
+
+ 
+IOC: 
+    Inversion Of Control
+    it is a design Principle where the control of object creation and
+     lifecycle management during runtime is transfered from the application code to an external
+      container of Framework.
+
+Dependecy Injection: 
+    It is a Design Pattern Commonly Used In object oriented programming where the Dependecies of a class are provided externally rather than being created within the class itself.
+
+Beans:
+    Objects that are managed by the Framework are known as Beans. 
+
+Spring Container: 
+    A Box that manages the creation n deletion of an object.
+    The entire lifecycle of an object is managed by the spring container.
+    Dependecy Injection is done by Spring framework.
+    It provides objects on runtime.
+    One of the Important concepts.
+    Types of Spring Containers:
+        ApplicationContext: normall people uses this 
+        BeanFactory: simplest container 
+    Details of what to manage must be provided to Spring Container by us developers using the Spring Configuration Files
+    Configuration FIles contains Bean Definition( we do it by using annotations and xml files)
+
+ We shall make a class and let it object creation be handles by spring 
+ Firstly we made a java project  and then added spring Dependecies in it now it is a Spring boot project ...
+Then we made a package inside src->main->java...with name com.car.example.Bean
+inside this we made our java file named MyBean.java check it out then Check App.java
+we created applicationBeanContext.xml inside this we added xml schemas based Configuration
+then added     
+<bean id="myBean" class="com.car.example.bean.MyBean">
+        <property name="message" value="I am a first bean/"></property>
+</bean>
+This specifies where is the class whose objects i am willing to be created and deleted by Spring
+Under App.java we shall have main method using bean....We shall first load Application context which is exactly the first line of code in app.java
+in property tag we wrote which variable to be handled  so that it gives a default value
+
+before maven we had to add jar files of each dependency that we wanna have in our code.
+mavenrepository.com is where we can have any required dependecy for our project.
+1.Spring Core dependecy we added in our SpringExample.
+2.Spring Context we added then ...copy dependecy as per build tool we use...we use maven so copy maven section code of dependency.
+
+1. Created a Java Project and Converted it to a Spring Project
+First, we created a normal Java project.
+Then we added Spring dependencies.
+After adding the required Spring libraries, the project became capable of using the Spring Framework.
+src/main/java/com/car/example/bean
+
+we created:
+
+MyBean.java
+
+Observations
+message is a private instance variable.
+setMessage() is a setter method.
+Spring will use this setter to inject values.
+toString() is overridden so that printing the object displays meaningful information.
+
+3. Created XML Configuration File
+
+Created:
+
+applicationBeanContext.xml
+we got some boiler plate code from xml schemas based Configuration website on google
+This file tells Spring:
+
+Which classes should be managed by Spring.
+How objects should be created.
+What values should be injected into their properties.
+
+Meaning of Each Attribute
+id
+id="myBean"
+
+This is the name by which Spring will identify the bean.
+
+Later:
+
+context.getBean("myBean");
+
+uses this id.
+
+class="com.car.example.bean.MyBean"
+
+This tells Spring:
+
+"Create and manage objects of the MyBean class."
+
+Spring becomes responsible for object creation.
+
+<property name="message"
+          value="I am a first bean"/>
+
+This tells Spring:
+
+After creating the object, call the setter method and assign a value to the field.
+property tag cannot work unless the class in which dependecy has to be injected shall be having a setter method 
+Internally Spring does something similar to:
+
+MyBean obj = new MyBean();
+obj.setMessage("I am a first bean");
+
+This process is called Dependency Injection (DI).
+
+Inside App.java:
+
+ApplicationContext context =
+    new ClassPathXmlApplicationContext(
+        "applicationBeanContext.xml");
+What Happens Here?
+
+Spring:
+
+Reads the XML file.
+Finds all bean definitions.
+Creates bean objects.
+Injects property values.
+Stores and manages those objects.
+
+The ApplicationContext acts as a Spring Container.
+
+MyBean myBean =
+    (MyBean) context.getBean("myBean");
+
+Instead of writing:
+
+MyBean myBean = new MyBean();
+
+we ask Spring:
+
+"Give me the object named myBean."
+
+Spring returns the object it already created and manages.
+
+System.out.println(myBean);
+
+Because toString() is overridden:
+
+Output:
+
+MyBean{message=I am a first bean}
+
+Without overriding toString(), Java would print something like:
+
+com.car.example.bean.MyBean@15db9742
+
+which is not very useful.
+
+Bean
+
+A Bean is simply an object whose lifecycle is managed by Spring.
+
+Example:
+
+MyBean myBean
+IoC (Inversion of Control)
+
+Normally:
+
+MyBean myBean = new MyBean();
+
+The programmer controls object creation.
+
+With Spring:
+
+context.getBean("myBean");
+
+Spring creates the object and gives it to us.
+
+Control of object creation is inverted (transferred from programmer to Spring).
+
+This is called Inversion of Control (IoC).
+
+Dependency Injection (DI)
+
+Instead of:
+
+MyBean obj = new MyBean();
+obj.setMessage("Hello");
+
+Spring does it automatically through XML:
+
+<property name="message"
+          value="Hello"/>
+
+Injecting dependencies or values into an object is called Dependency Injection.
+
+LifeCycle of a bean:
+  Objects that are managed by the framework.
+    Bean Definition: it includes Configuration metadata that the container needs to know to create and manage the bean
+    Bean Configuration: bean definitions can be provided in various ways, including xml Configuration files, annotations and java - based Configuration.
+    Beans are configured using xml files wehere each bean is defined within <bean> tags with AttributeS specifying class , properties and dependencies.
+    beans can be configured using annotations like @Component @Service @ Repository etc
+    which are scanned by Spring and managed as beans
+
+LifeCycle: Instantiation->Population of properties->Initialization->Ready for use->Destruction
+
+
+Dependecy Injection : is a design pattern that is used in software development to achieve loose coupling we can achieve loose couplling by removing direct Dependecy Instantiation from the dependent class itself .
+How can dependency be provided by spring during runtime:
+There are two types of Dependecy Injection:
+    Constructor Injection:
+    Setter Injection:
+Constructor Injection: Type of DI where dependencies are provided to the dependent class through its Constructor
+Dependecies are passed as arguements to the constructor when the depenedent class is instantiated
+Constructor injection ensures that the dependencies are available when the object is created.
+
+Setter Injection: Type of DI 
 
 
 
+Autowiring: Till now we were managing dependencies through xml manuallay but now we shall be defining dependencies  
 
+Autowiring can be done by type(type of object) , name(variable name or bean name) or by constructor().
+It simplifies a lot of stuff bringing a lot reduction in manual effort of software engineers.
 
-
-
+This Automatic Transfer of Control for managing dependencies by spring is Autowiring.
+Autowiring by name , injection happens with setter method and name of the property to be injected through autowiring by name must have the same name as of the class
 
