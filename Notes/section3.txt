@@ -268,3 +268,7 @@ It simplifies a lot of stuff bringing a lot reduction in manual effort of softwa
 This Automatic Transfer of Control for managing dependencies by spring is Autowiring.
 Autowiring by name , injection happens with setter method and name of the property to be injected through autowiring by name must have the same name as of the class
 
+Through the package com.example.autowire.
+.name for understanding autowiring by name
+.type for understanding autowiring by type
+.constructor for understanding autowiring by constructor

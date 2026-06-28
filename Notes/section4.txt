@@ -1,0 +1,41 @@
+Annotations is Java provide a way to add metadata to our code.
+MetaData: Additional Data 
+It is not the actual code that does the work.
+@Override: telling java compiler hey i am providing my own version of parent class function implementation
+Commonly Used Spring Annotations:
+    Annotation	Purpose
+    @Component	Generic Spring Bean
+    @Autowired	Automatically inject a dependency by type
+    @Qualifier	Choose one bean when multiple beans of the same type exist
+    @Value	Inject property or literal values
+    @Repository	Data access layer (database operations)
+    @Service	Business logic layer
+    @Controller	Handles HTTP requests
+    @RequestMapping	Maps URLs to controller methods
+    @SpringBootApplication	Main annotation to start a Spring Boot application
+Component:refers to a java class that is managed by the Spring IOC container
+IoC containers manages beans as well as Components
+Components are building blocks of Spring Application providing certain functionalities.
+Defining Components in SPring can be done by:
+    Using XML
+    Using Annotations
+Using XML : <bean id= "myComponent" class="com.example.myComponent"/>
+Using ANnotations:
+@Component above class
+import org.springframework.stereotype.Component;
+
+Component scanning is a feature helps to Automatically detect and register beans from predefined package paths.
+Using XML:
+ <!--Enable component scanning -->
+<context:component-scan base-package="car.example.Componentscan"/>
+
+Making Components and Scanning hands on
+by default @Component regitsters Component as @ClassName with first letter lowercase
+ 
+If we have many beans of same type then 
+
+Review:
+    Explicit Bean Configuration
+    No Embedded Server
+    Component Scanning
+    Boilerplate code
