@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="userdb" class =" com.ioc.loose.coupling.UserDatabase" >
+    </bean>
+    <bean id="userdbManager" class="com.ioc.loose.coupling.UserManager">
+        <constructor-arg ref="userdb" ></constructor-arg>
+    </bean>
+
+    <bean id="webdb" class="com.ioc.loose.coupling.WebServiceDataProvider">
+    </bean>
+    <bean id="webdbManager" class="com.ioc.loose.coupling.UserManager">
+        <constructor-arg ref="webdb"></constructor-arg>
+    </bean>
+
+    <bean id="newdb" class="com.ioc.loose.coupling.NewDataBaseProvider">
+    </bean>
+    <bean id="newdbManager" class="com.ioc.loose.coupling.UserManager">
+        <constructor-arg ref="newdb"></constructor-arg>
+    </bean>
+</beans>
