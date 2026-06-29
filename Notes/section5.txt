@@ -1,3 +1,41 @@
-Spring Boot : Open-source , Java Based Framework used to create stand-alone production-grade Spring based Application
-Spring : Lots of steps involvement in setting up, Configuration, writing Boilerplate code, deployment of the application
-but in SPringBOot:
+Spring Boot : Open-source , Java Based Framework used to create 
+stand-alone production-grade Spring based Application
+
+Spring : Lots of steps involvement in setting up, Configuration,
+writing Boilerplate code, deployment of the application.
+
+SPringBOot: it offers a set of pre-configured components or 
+defaults, and eliminating the need for Boilerplatecode that was involved in setting up a spring application.
+
+SpringBoot= SPring framework + prebuilt configurationn+ Embedded servers
+Components of SpringBOot:
+    Spring Boot Starters: set of convienient components that can be included in spring to accelerate the development
+    Auto Configuration: It auto configures configurationn
+    Spring Boot Actuators: 
+    Embedded Server: it includes an Embedded serveer like apace tomcat 
+    Spring Boot Dev Tools: 
+
+Advantages of SpringBoot:
+    Stand alone and Quick Start
+    Starter code
+    Less Configuration
+    Reduced cost and application development time 
+
+Why do developers love Spring Boot?
+Java Based
+Fast , Easy
+COmes with Embedded servers
+various  pluggins
+avoids Boilerplate code and configurationn
+
+Spring Boot Architecture:
+    Following are the different tiers:
+        Presentation Layer: Presentation Layer presents the data and the application features to the user.This is the layer where in all the controller classes exist.
+        Service Layer: It is where business logic resides in the application.Tasks such  as evaluations, decision making,processing of data is done at this layer.
+        Data Access Layer: Data access layer is the layer where all the repository classes reside.
+
+For example: Builiding library management system
+Browser-> Controller->Service->repository->DATABASE
+       <-           <-       <-         <- 
+___________Our Application__________________________
+

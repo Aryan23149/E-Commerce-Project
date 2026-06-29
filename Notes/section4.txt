@@ -35,7 +35,7 @@ by default @Component regitsters Component as @ClassName with first letter lower
 If we have many beans of same type then 
 
 Review:
-    Explicit Bean Configuration
+    Explicit Bean Configuration : manually configuring beans
     No Embedded Server
     Component Scanning
     Boilerplate code
